@@ -265,15 +265,15 @@ func (m *Model) prepareRailFrame(width, height int) {
 	m.layout.displayedRail = m.layout.railCache.Render(m.rail, ctx, m.layout.displayedRail)
 }
 
-// agentIcons maps each tool to its icon, or is nil when rows paint none: the
+// agentIcons maps each CLI to its icon, or is nil when rows paint none: the
 // icons exist only in Nerd Fonts.
 func (m *Model) agentIcons() map[string]string {
 	if !m.prefs.agentIcons || m.prefs.glyphMode != presentation.GlyphModeNerd {
 		return nil
 	}
-	icons := make(map[string]string, len(m.services.cfg.Tools))
-	for name, tool := range m.services.cfg.Tools {
-		icons[name] = tool.Icon
+	icons := make(map[string]string, len(m.services.cfg.CLIs))
+	for name, cli := range m.services.cfg.CLIs {
+		icons[name] = cli.Icon
 	}
 	return icons
 }
